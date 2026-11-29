@@ -1,4 +1,3 @@
-
 <?php
 $servidor = getenv("ICONFLOW_DB_HOST") ?: "127.0.0.1";
 $usuario = getenv("ICONFLOW_DB_USER") ?: "root";
