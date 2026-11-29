@@ -12,9 +12,18 @@ Trabalho de Conclusão de Curso de Patrick Oliveira da Silva, desenvolvido no cu
 
 O passo a passo usa o XAMPP com PHP 8.1 ou superior no Windows. Nessa instalação, os clientes, os produtos e as vendas que você cadastrar ficam no seu computador.
 
-### 1. Baixe o projeto
+### 1. Obtenha o projeto pelo GitHub
 
-[Baixe o IconFlow em ZIP](https://github.com/patrick-silv/ICONFLOW-TCC/archive/refs/heads/main.zip). No Explorador de Arquivos, clique com o botão direito no ZIP e escolha **Extrair Tudo**. Abra a pasta extraída até encontrar as pastas `db` e `estoque`. Deixe essa janela aberta. A primeira pasta contém o arquivo que cria as tabelas do banco, e a segunda contém o sistema.
+Com o Git instalado, abra o PowerShell na pasta onde deseja salvar o projeto e execute:
+
+```powershell
+git clone https://github.com/patrick-silv/ICONFLOW-TCC.git
+cd ICONFLOW-TCC
+```
+
+Mantenha o PowerShell aberto nessa pasta para iniciar o sistema na etapa 3. Dentro dela, `db` contém o arquivo que cria as tabelas e `estoque` contém a aplicação.
+
+Se preferir baixar os arquivos pelo navegador, escolha **Code → Download ZIP** ou [baixe o ZIP diretamente](https://github.com/patrick-silv/ICONFLOW-TCC/archive/refs/heads/main.zip). No Explorador de Arquivos, clique com o botão direito no ZIP, escolha **Extrair Tudo** e abra a pasta que contém `db` e `estoque`.
 
 ### 2. Prepare o banco de dados
 
@@ -31,7 +40,7 @@ Se o banco já tiver dados de outro projeto, crie um banco com outro nome, por e
 
 ### 3. Abra o sistema
 
-Volte à janela do Explorador onde aparecem as pastas `db` e `estoque`. Clique na barra de endereço, digite `powershell` e pressione **Enter**. Assim, o terminal já abre na pasta do projeto. Se o XAMPP estiver instalado em `C:\xampp`, copie o comando abaixo e pressione **Enter**. Se você o instalou em outra pasta, ajuste o caminho até `php.exe`.
+Se você clonou o projeto pelo Git, volte ao PowerShell da etapa 1. Se baixou o ZIP, abra a pasta extraída que contém `db` e `estoque`, digite `powershell` na barra de endereço do Explorador e pressione **Enter**. Se o XAMPP estiver instalado em `C:\xampp`, copie o comando abaixo e pressione **Enter**. Se você o instalou em outra pasta, ajuste o caminho até `php.exe`.
 
 ```powershell
 & "C:\xampp\php\php.exe" -S 127.0.0.1:8000 -t estoque
