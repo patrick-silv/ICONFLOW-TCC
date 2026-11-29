@@ -1,51 +1,64 @@
 # IconFlow
 
-Sistema web de gestão de estoque, clientes e vendas para pequenos negócios. Ao registrar uma venda, o IconFlow atualiza o saldo dos produtos e vincula a compra ao histórico do cliente. O painel indica quais produtos estão com saldo igual ou inferior ao mínimo definido no cadastro.
+O IconFlow é um sistema web que reúne o controle de estoque, o cadastro de clientes e o registro de vendas de pequenos negócios. Ao concluir uma venda, o sistema desconta do estoque as quantidades vendidas e registra a compra no histórico do cliente. Quando o saldo de um produto atinge o mínimo definido no cadastro ou fica abaixo dele, o painel indica a necessidade de reposição.
 
-Trabalho de Conclusão de Curso de Patrick Oliveira da Silva, desenvolvido no curso de Engenharia de Software da UNIGRAN.
+Patrick Oliveira da Silva desenvolveu o IconFlow como Trabalho de Conclusão de Curso em Engenharia de Software na UNIGRAN.
 
-[Acessar o sistema](https://iconflow.top/login.php) · [Ler o TCC em PDF](docs/IconFlow_TCC_II.pdf) · [Versão em Word](docs/IconFlow_TCC_II.docx)
+[Acessar o sistema](https://iconflow.top/login.php) · [Ler o TCC em PDF](docs/IconFlow_TCC_II.pdf) · [Baixar o TCC em Word](docs/IconFlow_TCC_II.docx?raw=true)
 
-![Tela de produtos com saldos em estoque e filtros de consulta](docs/produtos-e-estoque.png)
+![Tela de produtos do IconFlow com as colunas de estoque atual, estoque mínimo e preço unitário](docs/produtos-e-estoque.png)
 
 ## Como usar o IconFlow no seu computador
 
-O passo a passo usa o XAMPP com PHP 8.1 ou superior no Windows. Nessa instalação, os clientes, os produtos e as vendas que você cadastrar ficam no seu computador.
+As instruções a seguir permitem executar o sistema no Windows com o XAMPP e o PHP 8.1 ou superior. Nessa instalação, os cadastros e as vendas ficam no banco de dados do seu computador.
 
-### 1. Obtenha o projeto pelo GitHub
+### 1. Baixe o projeto
 
-Com o Git instalado, abra o PowerShell na pasta onde deseja salvar o projeto e execute:
+Com o Git instalado, abra o PowerShell na pasta em que deseja guardar o projeto. Execute os comandos abaixo, um por vez. O primeiro baixa os arquivos do GitHub. O segundo abre a pasta do projeto no terminal.
 
 ```powershell
 git clone https://github.com/patrick-silv/ICONFLOW-TCC.git
 cd ICONFLOW-TCC
 ```
 
-Mantenha o PowerShell aberto nessa pasta para iniciar o sistema na etapa 3. Dentro dela, `db` contém o arquivo que cria as tabelas e `estoque` contém a aplicação.
-
-Se preferir baixar os arquivos pelo navegador, escolha **Code → Download ZIP** ou [baixe o ZIP diretamente](https://github.com/patrick-silv/ICONFLOW-TCC/archive/refs/heads/main.zip). No Explorador de Arquivos, clique com o botão direito no ZIP, escolha **Extrair Tudo** e abra a pasta que contém `db` e `estoque`.
-
-### 2. Prepare o banco de dados
-
-Abra o painel do XAMPP e clique em **Start** ao lado de **Apache** e **MySQL**. Quando os dois estiverem em execução, clique em **Admin** na linha do MySQL. O navegador abrirá o phpMyAdmin, onde você vai preparar o banco que guardará os cadastros e as vendas.
-
-Na aba **Bancos de dados**, crie um banco chamado `estoque`. Clique no nome dele na coluna esquerda e abra a aba **Importar**. Escolha o arquivo `IconFlow_estrutura.sql` da pasta `db` e confirme a importação no fim da página. Ao terminar, você verá seis tabelas no banco, entre elas `clientes`, `produtos` e `vendas`.
+Mantenha essa janela aberta para a etapa 3. Na pasta do projeto, `db` contém o arquivo que cria as tabelas do banco de dados e `estoque` contém a aplicação PHP.
 
 <details>
-<summary>Já uso um banco chamado estoque ou configurei uma senha no MySQL</summary>
+<summary>Como baixar o projeto sem o Git</summary>
 
-Se o banco já tiver dados de outro projeto, crie um banco com outro nome, por exemplo `estoque_tcc`, e importe o arquivo nele. Na janela do PowerShell que você abrirá na próxima etapa, execute `$env:ICONFLOW_DB_NAME = "estoque_tcc"` antes de iniciar o sistema. Se a sua instalação usa outro usuário ou uma senha, consulte os [parâmetros de conexão](docs/DOCUMENTACAO_TCC.md#conexão-local).
+[Baixe o projeto em ZIP](https://github.com/patrick-silv/ICONFLOW-TCC/archive/refs/heads/main.zip). No Explorador de Arquivos, clique com o botão direito no arquivo e escolha **Extrair Tudo**. Abra a pasta extraída até encontrar as pastas `db` e `estoque` lado a lado. Nessa janela, digite `powershell` na barra de endereço e pressione **Enter** para abrir o terminal no local correto.
 
 </details>
 
-### 3. Abra o sistema
+### 2. Crie o banco de dados
 
-Se você clonou o projeto pelo Git, volte ao PowerShell da etapa 1. Se baixou o ZIP, abra a pasta extraída que contém `db` e `estoque`, digite `powershell` na barra de endereço do Explorador e pressione **Enter**. Se o XAMPP estiver instalado em `C:\xampp`, copie o comando abaixo e pressione **Enter**. Se você o instalou em outra pasta, ajuste o caminho até `php.exe`.
+No painel do XAMPP, clique em **Start** nas linhas **Apache** e **MySQL**. Quando os dois serviços estiverem em execução, clique em **Admin** na linha do MySQL para abrir o phpMyAdmin no navegador.
+
+1. Clique em **Novo**, no menu à esquerda, e crie um banco chamado `estoque`. Se esse nome já estiver em uso, crie um banco vazio com outro nome, como `estoque_tcc`.
+2. Selecione o banco que acabou de criar e abra a aba **Importar**. Clique em **Escolher arquivo** e selecione `IconFlow_estrutura.sql`, que está na pasta `db` do projeto.
+3. Clique em **Importar** no fim da página. Depois da confirmação, abra a aba **Estrutura** e confira se aparecem as seis tabelas: `clientes`, `itens_venda`, `movimentacoes`, `produtos`, `usuarios` e `vendas`.
+
+<details>
+<summary>Se você usou outro nome de banco ou configurou uma senha no MySQL</summary>
+
+Por padrão, o IconFlow se conecta ao banco `estoque` em `127.0.0.1`, com o usuário `root` e senha vazia. Se você criou o banco com o nome `estoque_tcc`, execute o comando abaixo na mesma janela do PowerShell em que iniciará o sistema. Se escolheu outro nome, substitua `estoque_tcc` pelo nome utilizado.
 
 ```powershell
-& "C:\xampp\php\php.exe" -S 127.0.0.1:8000 -t estoque
+$env:ICONFLOW_DB_NAME = "estoque_tcc"
 ```
 
-Mantenha o terminal aberto e [acesse o IconFlow no navegador](http://127.0.0.1:8000/login.php). Na tela de login, clique em **Cadastre-se** para criar sua conta local. Quando terminar de usar o sistema, volte ao terminal e pressione **Ctrl+C**.
+Para ajustar o usuário, a senha ou o endereço do servidor, consulte os [parâmetros de conexão](docs/DOCUMENTACAO_TCC.md#conexão-local).
 
-Para acompanhar um exemplo de venda e conferir quando o alerta de reposição aparece, siga o [roteiro de demonstração](docs/DOCUMENTACAO_TCC.md#roteiro-de-demonstração).
+</details>
+
+### 3. Inicie o sistema e acesse sua conta local
+
+Volte ao PowerShell aberto na pasta do projeto. O comando abaixo inicia o servidor PHP na porta 8000 e usa a pasta `estoque` para servir as páginas do IconFlow. O exemplo considera o XAMPP instalado em `C:\xampp`. Se a instalação estiver em outro local, ajuste o caminho de `php.exe`.
+
+```powershell
+& "C:\xampp\php\php.exe" -S 127.0.0.1:8000 -t .\estoque
+```
+
+Quando o terminal indicar que o servidor iniciou, [abra o IconFlow no navegador](http://127.0.0.1:8000/login.php). No primeiro acesso, clique em **Cadastre-se**. Depois, entre com o e-mail e a senha que você cadastrou. Mantenha o PowerShell aberto enquanto usa o sistema. Para encerrar, pressione **Ctrl+C** no terminal.
+
+Para observar o alerta de reposição, cadastre um produto com duas unidades e estoque mínimo de uma. Ao vender uma unidade, o saldo atinge o mínimo e o produto passa a aparecer no alerta. O [roteiro de demonstração](docs/DOCUMENTACAO_TCC.md#roteiro-de-demonstração) indica onde conferir a venda, a movimentação de estoque e o histórico do cliente.
