@@ -3,7 +3,7 @@
 **Desenvolvimento de um sistema web para gestão de estoque, clientes e vendas para pequenos negócios**  
 Patrick Oliveira da Silva · Engenharia de Software · UNIGRAN
 
-[Acessar o IconFlow na ValueHost](https://iconflow.top/login.php) · [Ler o TCC em PDF](docs/IconFlow_TCC_II.pdf) · [Baixar a versão em Word](docs/IconFlow_TCC_II.docx) · [Consultar a documentação técnica](docs/DOCUMENTACAO_TCC.md)
+[Acessar o projeto publicado](https://iconflow.top/login.php) · [Ler o TCC em PDF](docs/IconFlow_TCC_II.pdf) · [Baixar a versão em Word](docs/IconFlow_TCC_II.docx) · [Consultar a documentação técnica](docs/DOCUMENTACAO_TCC.md)
 
 O IconFlow permite cadastrar clientes e produtos, registrar vendas e acompanhar o estoque. Ao finalizar uma venda, o sistema grava os itens vendidos, atualiza os saldos e registra as movimentações em uma única transação. O operador pode consultar a compra no histórico do cliente e identificar, no painel, os produtos que atingiram o estoque mínimo.
 
