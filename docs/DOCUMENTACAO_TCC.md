@@ -25,6 +25,12 @@ Ao servir a aplicação pelo Apache, defina `estoque/` como raiz pública. Os ar
 
 A seção 7.1 do [TCC](IconFlow_TCC_II.pdf) descreve as verificações realizadas. Na aplicação publicada, foram verificados o acesso à conta, a consulta ao painel e ao histórico do cliente, além da inclusão e remoção de um item do carrinho. A verificação da finalização da venda foi feita por leitura do código.
 
+## Teste de venda no Windows
+
+Em 29/11/2026, a versão `e6d64b6` foi instalada a partir do GitHub em um banco vazio, com PHP 8.1.25 e MariaDB 10.4.32. O produto Relógio Casio F-91W foi cadastrado com duas unidades, preço de R$ 150,00 e estoque mínimo de uma unidade.
+
+A venda nº 1 apareceu no histórico da cliente com uma unidade do relógio e total de R$ 150,00. Em **Movimentações**, a operação apareceu como **Venda**, com quantidade **−1**. O saldo passou de duas unidades para uma. Ao atingir o mínimo cadastrado, o produto passou de **Disponível** para **Estoque baixo**.
+
 ## Roteiro de demonstração
 
 | Etapa | Ação | Resultado esperado |
