@@ -4,7 +4,7 @@ O IconFlow é um sistema web que reúne o controle de estoque, o cadastro de cli
 
 Patrick Oliveira da Silva desenvolveu o IconFlow como Trabalho de Conclusão de Curso em Engenharia de Software na UNIGRAN.
 
-[Acessar o sistema](https://iconflow.top/login.php) · [Assistir à defesa do TCC](https://drive.google.com/file/d/1_e-SWJVFD__RdXEvYV5BYCcwvf6B92qz/view?usp=sharing) · [Ler o TCC em PDF](docs/IconFlow_TCC_II.pdf) · [Baixar o TCC em Word](docs/IconFlow_TCC_II.docx?raw=true)
+[Acessar o sistema](https://iconflow.top/login.php) · [Assistir à defesa do TCC](https://drive.google.com/file/d/1_e-SWJVFD__RdXEvYV5BYCcwvf6B92qz/view?usp=sharing) · [Baixar o TCC final em PDF](https://github.com/patrick-silv/ICONFLOW-TCC/raw/refs/heads/main/docs/IconFlow_TCC_II.pdf) · [Consultar a documentação de apoio](docs/DOCUMENTACAO_TCC.md)
 
 ![Tela de produtos do IconFlow com as colunas de estoque atual, estoque mínimo e preço unitário](docs/produtos-e-estoque.png)
 
