@@ -23,7 +23,7 @@ Ao servir a aplicação pelo Apache, defina `estoque/` como raiz pública. Os ar
 
 ## Verificação registrada no TCC
 
-A seção 7.1 do [TCC](IconFlow_TCC_II.pdf) descreve as verificações realizadas. Na aplicação publicada, foram verificados o acesso à conta, a consulta ao painel e ao histórico do cliente, além da inclusão e remoção de um item do carrinho. A verificação da finalização da venda foi feita por leitura do código.
+A seção 7.1 do [TCC em PDF](https://github.com/patrick-silv/ICONFLOW-TCC/raw/refs/heads/main/docs/IconFlow_TCC_II.pdf) descreve as verificações realizadas. Na aplicação publicada, foram verificados o acesso à conta, a consulta ao painel e ao histórico do cliente, além da inclusão e remoção de um item do carrinho. A verificação da finalização da venda foi feita por leitura do código.
 
 ## Teste de venda no Windows
 
